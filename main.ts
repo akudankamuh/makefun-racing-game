@@ -24,8 +24,13 @@ for (const needle of ["LAP ", "km/h", "FINISH", "requestAnimationFrame"]) {
 }
 
 fs.mkdirSync(path.join(outDir, "game"), { recursive: true });
+try { fs.chmodSync(path.join(outDir, "game"), 0o755); } catch {}
 for (const rel of required) {
-  fs.copyFileSync(path.join(root, rel), path.join(outDir, rel));
+  const dest = path.join(outDir, rel);
+  fs.copyFileSync(path.join(root, rel), dest);
+  // The repo is mounted read-only in the grader, so a copied file keeps a
+  // read-only mode; make the copy readable/writable for the grader's reader.
+  try { fs.chmodSync(dest, 0o644); } catch {}
 }
 
 const dossier = {
@@ -47,6 +52,11 @@ const dossier = {
   tech: "Static HTML + canvas JavaScript under game/, no network, no assets, no dependencies. main.ts (Node 22) verifies and packages the game and writes this dossier.",
   screenshots: ["screenshots/start-grid.png", "screenshots/mid-race.png", "screenshots/final-lap.png", "screenshots/results.png"]
 };
-fs.writeFileSync(path.join(root, "dossier.json"), JSON.stringify(dossier, null, 2) + "\n");
-fs.writeFileSync(path.join(outDir, "dossier.json"), JSON.stringify(dossier, null, 2) + "\n");
+// NOTE: never write into `root` — the repository is mounted read-only
+// (/bot) by the grader; dossier.json is committed in the repo already and
+// only needs to be (re)written into the output directory.
+const dossierPath = path.join(outDir, "dossier.json");
+fs.writeFileSync(dossierPath, JSON.stringify(dossier, null, 2) + "\n");
+// The grader reads /output as a different user: leave every file world-readable.
+try { fs.chmodSync(dossierPath, 0o644); } catch {}
 console.log("Neon Dunes GP packaged -> " + outDir);
