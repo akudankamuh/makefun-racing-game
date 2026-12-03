@@ -1,0 +1,24 @@
+{
+  "title": "Neon Dunes GP",
+  "bounty": "best-racing-game-20261202-2000",
+  "kind": "top-down circuit racing game",
+  "howToPlay": {
+    "goal": "Beat 3 rival cars over 3 laps of the Neon Dunes circuit.",
+    "controls": "Arrow keys or WASD to drive, R to restart, mouse clicks the START RACE / RACE AGAIN buttons.",
+    "rules": "Asphalt is fast, grass is slow. Bumping rivals trades paint and speed. First to finish 3 laps wins; the finish screen ranks all four cars by time."
+  },
+  "features": [
+    "Recognisable single-screen circuit with red/white kerbs and a chequered start/finish line",
+    "Live HUD: lap counter, speed readout in km/h, race position, race clock",
+    "Minimap with all four cars as live dots",
+    "3 AI rivals with individual pace that follow the racing line and slow for corners",
+    "Countdown start, lap timing, full results table at the finish"
+  ],
+  "tech": "Static HTML + canvas JavaScript under game/, no network, no assets, no dependencies. main.ts (Node 22) verifies and packages the game and writes this dossier.",
+  "screenshots": [
+    "screenshots/start-grid.png",
+    "screenshots/mid-race.png",
+    "screenshots/final-lap.png",
+    "screenshots/results.png"
+  ]
+}
